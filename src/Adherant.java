@@ -1,8 +1,8 @@
 import java.util.ArrayList;
 public class Adherant 
 {
-    private static final int MAX_LIVRES = 5;
-    private static final int MAX_ORDINATEURS = 1;
+    public static final int MAX_LIVRES = 5;
+    public static final int MAX_ORDINATEURS = 1;
 
     private int id;
     private String nom;

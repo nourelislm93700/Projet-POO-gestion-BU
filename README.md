@@ -1,97 +1,91 @@
 # Gestion de Bibliothèque - Paris Nanterre
 
-Projet de Programmation Orientée Objet (POO) réalisé en Java, simulant la gestion d'une bibliothèque universitaire : documents (livres, bandes dessinées), matériel (ordinateurs portables) et adhérents (étudiants, enseignants).
+Application de bureau en Java pour gérer une bibliothèque universitaire : livres, bandes dessinées, ordinateurs portables, adhérents et emprunts.
 
-Réalisé dans le cadre du module **L02 MIASHS (MIAGE) - TD08** par **Nour El Islam EL-HADJ MIMOUNE**.
+Projet de Programmation Orientée Objet réalisé en 2023 dans le cadre du module **L02 MIASHS (MIAGE) - TD08** par **Nour El Islam EL-HADJ MIMOUNE**, puis repris et modernisé en 2026.
+
+![Accueil : chiffres du jour, retours à venir et emprunts par mois](documentation/captures/accueil.png)
+
+| Livres et BD | Emprunts |
+| --- | --- |
+| ![Couvertures des livres avec leur état](documentation/captures/livres.png) | ![Emprunts en cours et en retard](documentation/captures/emprunts.png) |
+| **Adhérents** | **Mode sombre** |
+| ![Liste des adhérents](documentation/captures/adherents.png) | ![Accueil en mode sombre](documentation/captures/mode-sombre.png) |
+
+*Les adhérents visibles sur les captures sont inventés.*
 
 ## Fonctionnalités
 
-- Gestion des **documents** : livres (avec éditeur et disponibilité) et bandes dessinées (avec dessinateur), via une hiérarchie commune `Document`.
-- Gestion du **matériel** : ordinateurs portables (marque, système d'exploitation, état de panne, disponibilité).
-- Gestion des **adhérents** : étudiants ou enseignants, avec emprunt et retour de livres (max 5) et d'ordinateurs (max 1).
-- Interface graphique (Swing) pour ajouter et lister les adhérents, livres et ordinateurs, et gérer les emprunts/retours.
+- **Accueil** : livres et ordinateurs libres, retards, prochains retours, emprunts par mois, documents les plus empruntés.
+- **Livres et BD** : couvertures ou tableau, filtres, ajout, modification et suppression. Les BD se consultent sur place.
+- **Ordinateurs** : système, état, signalement d'une panne ou d'une réparation.
+- **Adhérents** : fiche avec les emprunts en cours et passés.
+- **Emprunts** : date de retour, retards, prolongation, historique complet. 5 livres et 1 ordinateur au maximum par adhérent.
+- **Recherche** partout avec `Ctrl+K`, sans se soucier des accents.
+- **Import et export CSV** (compatibles Excel), copie de sauvegarde, mode sombre.
 - **Sauvegarde automatique** dans un fichier SQLite (`bibliotheque.db`), sans serveur à installer.
-- Classe de test en console (`TestBiblo`) illustrant le fonctionnement du système sans interface graphique.
-
-## Architecture
-
-```
-src/
-├── Document.java              # Classe abstraite (titre, auteur)
-├── Livre.java                 # Document empruntable (éditeur, disponibilité)
-├── BandeDessinee.java         # Document (dessinateur)
-├── Empruntable.java           # Interface (estDisponible, emprunter, rendre)
-├── Materiel.java               # Classe abstraite (état de panne)
-├── OrdinateurPortable.java     # Matériel empruntable (marque, OS, disponibilité)
-├── Os.java                     # Enum (LINUX, WINDOWS)
-├── Statut.java                 # Enum (ETUDIANT, ENSEIGNANT)
-├── Adherant.java                # Adhérent : emprunts/retours de livres et ordinateurs
-├── Bibliotheque.java            # Registre central (documents, matériel, adhérents)
-├── FenetrePrincipale.java       # Interface graphique Swing (fenêtre principale)
-├── BaseDeDonnees.java          # Sauvegarde et chargement (SQLite)
-└── TestBiblo.java                # Programme de test en mode console
-```
-
-### Diagramme des relations
-
-- `Livre` et `BandeDessinee` héritent de `Document`.
-- `Livre` et `OrdinateurPortable` implémentent l'interface `Empruntable`.
-- `Adherant` référence des listes de `Livre` et `OrdinateurPortable` empruntés.
-- `Bibliotheque` centralise les listes de `Document`, `Materiel` et `Adherant`.
-- `BaseDeDonnees` enregistre ces listes et les emprunts en cours, et les recharge au démarrage.
-
-## Prérequis
-
-- JDK 8 ou supérieur (le projet utilise Swing, inclus dans le JDK standard).
 
 ## Lancer l'application
 
-Télécharger le zip de la [dernière version](https://github.com/nourelislm93700/Projet-POO-gestion-BU/releases/latest), le dézipper, puis lancer dans le dossier obtenu :
+Il faut Java 8 ou plus récent.
+
+1. Télécharger le zip de la [dernière version](https://github.com/nourelislm93700/Projet-POO-gestion-BU/releases/latest) et l'extraire.
+2. Double-cliquer sur `Bibliotheque.jar`, en laissant le dossier `lib` à côté. Ou, dans le dossier extrait :
 
 ```bash
 java -jar Bibliotheque.jar
 ```
 
-## Compilation et exécution
+Au premier lancement, « Charger des exemples » remplit la bibliothèque pour découvrir l'application.
+
+**Depuis la version 2.0** : copier son fichier `bibliotheque.db` à côté du nouveau `Bibliotheque.jar`. Il est mis à jour au lancement, et l'ancien est gardé sous le nom `bibliotheque.db.v2`.
+
+### Raccourcis
+
+| Touches | Action |
+| --- | --- |
+| `Ctrl+K` | Rechercher partout |
+| `Ctrl+N` | Nouvel emprunt |
+| `Ctrl+F` | Rechercher dans la page |
+| `Ctrl+1` à `Ctrl+6` | Changer de page |
+| `Entrée`, `Suppr` | Ouvrir ou supprimer la fiche choisie |
+
+## Compiler
 
 Depuis la racine du projet :
 
 ```bash
-javac -encoding UTF-8 -d build src/*.java
-```
-
-### Version console (sans interface graphique)
-
-```bash
-java -cp build TestBiblo
-```
-
-### Version graphique (interface Swing)
-
-```bash
 # Windows
+javac -encoding UTF-8 -cp "lib/*" -d build src/*.java
 java -cp "build;lib/*" FenetrePrincipale
 
 # Linux / macOS
+javac -encoding UTF-8 -cp "lib/*" -d build src/*.java
 java -cp "build:lib/*" FenetrePrincipale
 ```
 
-> Le projet a été développé sous NetBeans (Form Editor), il peut donc aussi être ouvert directement en tant que projet NetBeans.
+Avec Java 8, créer d'abord le dossier `build`. Le programme de test en console d'origine se lance avec `java -cp build TestBiblo`.
 
-## Nouveautés de la version 2.0
+## Architecture
 
-- Les boutons de liste, « Effectuer un Emprunt » et « Rendre » fonctionnent.
-- Les données sont enregistrées entre deux lancements (SQLite).
-- Un ordinateur « Normal » n'est plus enregistré en panne, et un ordinateur en panne ne peut plus être emprunté.
-- Les champs vides et les cases non cochées sont refusés.
+| Partie | Classes |
+| --- | --- |
+| Modèle | `Document` (`Livre`, `BandeDessinee`), `Materiel` (`OrdinateurPortable`), `Empruntable`, `Adherant`, `Emprunt`, `Bibliotheque`, `Os`, `Statut` |
+| Règles et données | `Gestion`, `BaseDeDonnees`, `Refus`, `Csv`, `Exemples` |
+| Pages | `FenetrePrincipale`, `Page`, `PageTableau`, `PageAccueil`, `PageDocuments`, `PageOrdinateurs`, `PageAdherents`, `PageEmprunts`, `PageReglages` |
+| Fenêtres et affichage | `FenetreEmprunt`, `Fiche`, `Formulaire`, `RechercheRapide`, `Toast`, `Theme`, `Ui`, `Icone`, `Pastille`, `Couverture` |
+
+- `Livre` et `BandeDessinee` héritent de `Document` ; `Livre` et `OrdinateurPortable` implémentent `Empruntable`.
+- Les pages passent toujours par `Gestion`, qui vérifie les règles, enregistre dans la base, puis met à jour la mémoire.
+- `PageTableau<T>` contient la recherche, les filtres, le tri, les actions et l'export communs à quatre pages.
 
 ## Documentation
 
-Le dossier `documentation/` contient les énoncés du projet :
+Le dossier `documentation/` contient les comptes rendus d'origine :
 
-- `1 - Pojet de POO.pdf` : partie héritage et polymorphisme.
-- `2 - Projet POO Partie 03.pdf` : partie interface graphique et interfaces Java.
+- `1 - Pojet de POO.pdf` : héritage et polymorphisme.
+- `2 - Projet POO Partie 03.pdf` : interface graphique et base de données.
 
-## Auteur
+## Bibliothèques utilisées
 
-Nour El Islam EL-HADJ MIMOUNE
+[FlatLaf](https://github.com/JFormDesigner/FlatLaf) 3.5.4 (apparence) et [sqlite-jdbc](https://github.com/xerial/sqlite-jdbc) 3.41.2.2 (base de données), sous licence Apache 2.0.

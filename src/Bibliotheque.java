@@ -4,11 +4,13 @@ public class Bibliotheque
     ArrayList<Document> ListeDocument;
     ArrayList<Materiel> ListeMateriel;
     ArrayList<Adherant> ListeAdherant;
+    ArrayList<Emprunt> ListeEmprunt; // en cours et terminés
     public Bibliotheque()
     {
         ListeDocument = new ArrayList<Document>();
         ListeMateriel = new ArrayList<Materiel>();
         ListeAdherant = new ArrayList<Adherant>();
+        ListeEmprunt = new ArrayList<Emprunt>();
 
     }
     public void ajouterDocument (Document doc)

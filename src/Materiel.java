@@ -1,5 +1,6 @@
 public abstract class Materiel 
 {
+    private int id;
     private boolean enPanne ;
     public Materiel (boolean enPanne)
     {
@@ -12,5 +13,13 @@ public abstract class Materiel
     public void setEtat ( boolean enPanne)
     {
         this.enPanne = enPanne;
+    }
+    public int getId ()
+    {
+        return this.id;
+    }
+    public void setId (int id)
+    {
+        this.id = id;
     }
 }

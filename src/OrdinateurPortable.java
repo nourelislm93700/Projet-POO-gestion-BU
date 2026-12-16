@@ -1,7 +1,6 @@
 public class OrdinateurPortable extends Materiel implements Empruntable
 
 {
-    private int id;
     private String marque;
     private Os system;
     private boolean disponible;
@@ -39,18 +38,10 @@ public class OrdinateurPortable extends Materiel implements Empruntable
     {
         this.disponible = disponible;
     }
-    public int getId ()
-    {
-        return this.id;
-    }
-    public void setId (int id)
-    {
-        this.id = id;
-    }
 
     @Override
     public String toString ()
     {
-        return getMarque() + " (" + getSystem() + ")";
+        return getMarque() + (getSystem() == Os.WINDOWS ? " (Windows)" : " (Linux)");
     }
 }
