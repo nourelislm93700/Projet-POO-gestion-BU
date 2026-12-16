@@ -9,7 +9,8 @@ Réalisé dans le cadre du module **L02 MIASHS (MIAGE) - TD08** par **Nour El Is
 - Gestion des **documents** : livres (avec éditeur et disponibilité) et bandes dessinées (avec dessinateur), via une hiérarchie commune `Document`.
 - Gestion du **matériel** : ordinateurs portables (marque, système d'exploitation, état de panne, disponibilité).
 - Gestion des **adhérents** : étudiants ou enseignants, avec emprunt et retour de livres (max 5) et d'ordinateurs (max 1).
-- Interface graphique (Swing) pour ajouter des adhérents, livres et ordinateurs, et gérer les emprunts/retours.
+- Interface graphique (Swing) pour ajouter et lister les adhérents, livres et ordinateurs, et gérer les emprunts/retours.
+- **Sauvegarde automatique** dans un fichier SQLite (`bibliotheque.db`), sans serveur à installer.
 - Classe de test en console (`TestBiblo`) illustrant le fonctionnement du système sans interface graphique.
 
 ## Architecture
@@ -27,9 +28,7 @@ src/
 ├── Adherant.java                # Adhérent : emprunts/retours de livres et ordinateurs
 ├── Bibliotheque.java            # Registre central (documents, matériel, adhérents)
 ├── FenetrePrincipale.java       # Interface graphique Swing (fenêtre principale)
-├── LivreButton.java              # Logique du bouton "Ajouter un livre"
-├── AdherantButton.java           # Logique du bouton "Ajouter un adhérent"
-├── OrdinateurButton.java         # Logique du bouton "Ajouter un ordinateur"
+├── BaseDeDonnees.java          # Sauvegarde et chargement (SQLite)
 └── TestBiblo.java                # Programme de test en mode console
 ```
 
@@ -39,30 +38,52 @@ src/
 - `Livre` et `OrdinateurPortable` implémentent l'interface `Empruntable`.
 - `Adherant` référence des listes de `Livre` et `OrdinateurPortable` empruntés.
 - `Bibliotheque` centralise les listes de `Document`, `Materiel` et `Adherant`.
+- `BaseDeDonnees` enregistre ces listes et les emprunts en cours, et les recharge au démarrage.
 
 ## Prérequis
 
 - JDK 8 ou supérieur (le projet utilise Swing, inclus dans le JDK standard).
 
+## Lancer l'application
+
+Télécharger le zip de la [dernière version](https://github.com/nourelislm93700/Projet-POO-gestion-BU/releases/latest), le dézipper, puis lancer dans le dossier obtenu :
+
+```bash
+java -jar Bibliotheque.jar
+```
+
 ## Compilation et exécution
+
+Depuis la racine du projet :
+
+```bash
+javac -encoding UTF-8 -d build src/*.java
+```
 
 ### Version console (sans interface graphique)
 
 ```bash
-cd src
-javac *.java
-java TestBiblo
+java -cp build TestBiblo
 ```
 
 ### Version graphique (interface Swing)
 
 ```bash
-cd src
-javac *.java
-java FenetrePrincipale
+# Windows
+java -cp "build;lib/*" FenetrePrincipale
+
+# Linux / macOS
+java -cp "build:lib/*" FenetrePrincipale
 ```
 
 > Le projet a été développé sous NetBeans (Form Editor), il peut donc aussi être ouvert directement en tant que projet NetBeans.
+
+## Nouveautés de la version 2.0
+
+- Les boutons de liste, « Effectuer un Emprunt » et « Rendre » fonctionnent.
+- Les données sont enregistrées entre deux lancements (SQLite).
+- Un ordinateur « Normal » n'est plus enregistré en panne, et un ordinateur en panne ne peut plus être emprunté.
+- Les champs vides et les cases non cochées sont refusés.
 
 ## Documentation
 

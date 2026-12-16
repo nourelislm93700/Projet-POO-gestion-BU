@@ -1,5 +1,6 @@
 public class Livre extends Document implements Empruntable
 {
+    private int id;
     private String editeur;
     private boolean disponible;
     public Livre (String titre , String auteur ,String editeur , boolean disponible)
@@ -29,21 +30,18 @@ public class Livre extends Document implements Empruntable
         this.editeur = editeur;
     }
 
+    public int getId ()
+    {
+        return this.id;
+    }
+    public void setId (int id)
+    {
+        this.id = id;
+    }
+
     @Override
-    public boolean estDisponible() {
-    
-        if (getDisponibilite()== true)
-        {
-            return true;
-        }
-        return false;
-    }
-    public void emprunter ()
+    public String toString ()
     {
-        setDisponibilite(false);
-    }
-    public void rendre ()
-    {
-        setDisponibilite(true);
+        return getTitre() + " (" + getAuteur() + ")";
     }
 }

@@ -1,0 +1,4 @@
+*.class
+bibliotheque.db
+Bibliotheque.jar
+build/

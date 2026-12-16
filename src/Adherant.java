@@ -1,6 +1,10 @@
 import java.util.ArrayList;
 public class Adherant 
 {
+    private static final int MAX_LIVRES = 5;
+    private static final int MAX_ORDINATEURS = 1;
+
+    private int id;
     private String nom;
     private String prenom;
     private Statut statut;
@@ -43,79 +47,80 @@ public class Adherant
         this.statut = statut;
     }
 
-    public void emprunterLivre (Livre objet)
+    public int getId ()
     {
-        if (objet.estDisponible()==true && livres.size()<5 )
-        {
-            livres.add(objet);
-            objet.emprunter();
-            System.out.println("Le Livre a été bien emprunté par Ms " + this.getprenom() + " " + this.getnom());
-        }
-        else if (objet.estDisponible()==true && livres.size()== 5 )
-
-        
-        {
-            System.out.println("Impossible d'emprunté le livre , l'Adhérant a dépassé le nombre Maximum autorisée des livres empruntés ! ");
-        }
-        else if (objet.estDisponible()== false)
-
-        
-        {
-            System.out.println("Impossible d'emprunter , le livre n'est pas disponible pour le moment ! ");
-        }
-        
+        return this.id;
     }
-    public void emprunterOrdi (OrdinateurPortable objet)
+    public void setId (int id)
     {
-        if (objet.estDisponible()==true && ordinateurs.size()<1 )
-        {
-            ordinateurs.add(objet);
-            objet.emprunter();
-            System.out.println("L'ordinateur a été bien emprunté par Ms " + this.getprenom() + " " + this.getnom());
-        }
-        else if (objet.estDisponible()==true && ordinateurs.size()== 1 )
-
-        
-        {
-            System.out.println("Impossible d'emprunté l'ordinateur , l'Adhérant a dépassé le nombre Maximum autorisée des ordinateurs empruntés ! ");
-        }
-        else if (objet.estDisponible()== false)
-
-        
-        {
-            System.out.println("Impossible d'emprunter , l'ordinateur n'est pas disponible pour le moment ! ");
-        }
+        this.id = id;
     }
 
-        public void rendreLivre (Livre objet)
+    @Override
+    public String toString ()
+    {
+        return getprenom() + " " + getnom();
+    }
+
+    // Chaque opération affiche son résultat et le renvoie, pour que la fenêtre puisse aussi l'afficher
+
+    public String emprunterLivre (Livre objet)
+    {
+        if (objet.estDisponible() == false)
         {
-            if (livres.contains(objet))
-            {
-            objet.rendre();
-            livres.remove(objet);
-            System.out.println("Le livre a été rendu avec succés par Ms " + this.getprenom() + " " + this.getnom() );
-            }
-            else 
-            {
-                System.out.println( " Vous n'avez pas emprunté ce livre Ms  " + this.getprenom() + " " + this.getnom() + " ! ");
-            }
+            return afficher("Impossible d'emprunter : le livre n'est pas disponible pour le moment !");
         }
-        public void rendreOrdi (OrdinateurPortable objet)
+        if (livres.size() >= MAX_LIVRES)
         {
-            if (ordinateurs.contains(objet))
-            {
-            objet.rendre();
-            ordinateurs.remove(objet);
-            System.out.println("L'ordinateur a été rendu avec succés par Ms " + this.getprenom() + " " + this.getnom() );
-            }
-            else 
-            {
-                System.out.println( " Vous n'avez pas emprunté ce ordinateur ! ");
-            }
+            return afficher("Impossible d'emprunter : " + this + " a déjà " + MAX_LIVRES + " livres (le maximum) !");
         }
+        livres.add(objet);
+        objet.emprunter();
+        return afficher("Le livre a bien été emprunté par " + this);
+    }
+
+    public String emprunterOrdi (OrdinateurPortable objet)
+    {
+        if (objet.getEtat() == true)
+        {
+            return afficher("Impossible d'emprunter : l'ordinateur est en panne !");
+        }
+        if (objet.estDisponible() == false)
+        {
+            return afficher("Impossible d'emprunter : l'ordinateur n'est pas disponible pour le moment !");
+        }
+        if (ordinateurs.size() >= MAX_ORDINATEURS)
+        {
+            return afficher("Impossible d'emprunter : " + this + " a déjà un ordinateur (le maximum) !");
+        }
+        ordinateurs.add(objet);
+        objet.emprunter();
+        return afficher("L'ordinateur a bien été emprunté par " + this);
+    }
+
+    public String rendreLivre (Livre objet)
+    {
+        if (livres.remove(objet) == false)
+        {
+            return afficher(this + " n'a pas emprunté ce livre !");
+        }
+        objet.rendre();
+        return afficher("Le livre a été rendu avec succès par " + this);
+    }
+
+    public String rendreOrdi (OrdinateurPortable objet)
+    {
+        if (ordinateurs.remove(objet) == false)
+        {
+            return afficher(this + " n'a pas emprunté cet ordinateur !");
+        }
+        objet.rendre();
+        return afficher("L'ordinateur a été rendu avec succès par " + this);
+    }
+
+    private String afficher (String message)
+    {
+        System.out.println(message);
+        return message;
+    }
 }
-
-
-
-
-

@@ -1,6 +1,7 @@
 public class OrdinateurPortable extends Materiel implements Empruntable
 
 {
+    private int id;
     private String marque;
     private Os system;
     private boolean disponible;
@@ -38,21 +39,18 @@ public class OrdinateurPortable extends Materiel implements Empruntable
     {
         this.disponible = disponible;
     }
+    public int getId ()
+    {
+        return this.id;
+    }
+    public void setId (int id)
+    {
+        this.id = id;
+    }
+
     @Override
-    public boolean estDisponible() {
-    
-        if (getDisponibilite()== true)
-        {
-            return true;
-        }
-        return false;
-    }
-    public void emprunter ()
+    public String toString ()
     {
-        setDisponibilite(false);
-    }
-    public void rendre ()
-    {
-        setDisponibilite(true);
+        return getMarque() + " (" + getSystem() + ")";
     }
 }

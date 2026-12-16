@@ -24,6 +24,19 @@ public class Bibliotheque
     public void ajouterAdherant (Adherant adherant)
     {
         ListeAdherant.add(adherant);
-        System.out.println("l'Adérant :  " + adherant.getprenom() + " " + adherant.getnom() + " a été bien enregistré dans la Bibliothèque " );
+        System.out.println("l'Adhérent :  " + adherant.getprenom() + " " + adherant.getnom() + " a été bien enregistré dans la Bibliothèque " );
+    }
+
+    /** Renvoie l'adhérent qui a emprunté cet objet, ou null s'il n'est pas emprunté. */
+    public Adherant getEmprunteur (Empruntable objet)
+    {
+        for (Adherant adherant : ListeAdherant)
+        {
+            if (adherant.livres.contains(objet) || adherant.ordinateurs.contains(objet))
+            {
+                return adherant;
+            }
+        }
+        return null;
     }
 }
