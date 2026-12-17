@@ -1,6 +1,4 @@
 import java.util.List;
-import javax.swing.JTextField;
-import javax.swing.JToggleButton;
 
 public class PageAdherents extends PageTableau<Adherant>
 {
@@ -10,9 +8,9 @@ public class PageAdherents extends PageTableau<Adherant>
     {
         super(app, new String[] { "Tous", "Etudiants", "Enseignants", "En retard" },
             "Nom", "Prénom", "Statut", "Livres", "Ordinateurs", "Situation");
-        entete("Adhérents", Ui.boutonPrincipal("Ajouter", Icone.Forme.PLUS, () -> editer(null)));
+        entete("Adhérents", Ui.boutonPrincipal("Ajouter", Icone.Forme.PLUS, () -> AdherantButton.ouvrir(app, null)));
         action("Nouvel emprunt", Icone.Forme.EMPRUNT, a -> true, a -> app.nouvelEmprunt(a, null));
-        action("Modifier", Icone.Forme.CRAYON, a -> true, this::editer);
+        action("Modifier", Icone.Forme.CRAYON, a -> true, a -> AdherantButton.ouvrir(app, a));
         action("Supprimer", Icone.Forme.CORBEILLE, a -> a.livres.isEmpty() && a.ordinateurs.isEmpty(), a -> app.supprimer(a));
         construire();
     }
@@ -67,31 +65,4 @@ public class PageAdherents extends PageTableau<Adherant>
 
     @Override
     protected String nomFichier () { return "adherents.csv"; }
-
-    private void editer (Adherant adherant)
-    {
-        boolean nouveau = adherant == null;
-        JTextField[] champs = new JTextField[2];
-        JToggleButton[][] statut = new JToggleButton[1][];
-        Formulaire formulaire = new Formulaire(this, nouveau ? "Ajouter un adhérent" : "Modifier",
-            nouveau ? "Ajouter" : "Enregistrer", () -> {
-                String nom = Formulaire.obligatoire(champs[0], "Nom");
-                String prenom = Formulaire.obligatoire(champs[1], "Prénom");
-                Statut choisi = Formulaire.choisi(statut[0]) == 0 ? Statut.ETUDIANT : Statut.ENSEIGNANT;
-                if (nouveau)
-                {
-                    gestion.ajouter(new Adherant(nom, prenom, choisi));
-                }
-                else
-                {
-                    gestion.modifier(adherant, nom, prenom, choisi);
-                }
-                app.change("La fiche de " + prenom + " " + nom + (nouveau ? " est créée." : " est modifiée."));
-            });
-        champs[0] = formulaire.ajouterTexte("Nom", nouveau ? "" : adherant.getnom(), "");
-        champs[1] = formulaire.ajouterTexte("Prénom", nouveau ? "" : adherant.getprenom(), "");
-        statut[0] = formulaire.ajouterChoix("Statut", !nouveau && adherant.gestatut() == Statut.ENSEIGNANT ? 1 : 0,
-            "Etudiant", "Enseignant");
-        formulaire.ouvrir();
-    }
 }

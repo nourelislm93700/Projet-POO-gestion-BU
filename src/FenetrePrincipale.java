@@ -211,7 +211,7 @@ public class FenetrePrincipale extends JFrame
 
     public void ajouterDocument ()
     {
-        ((PageDocuments) pages[LIVRES]).editer(null);
+        LivreButton.ouvrir(this, null);
     }
 
     public void rendre (Emprunt emprunt)

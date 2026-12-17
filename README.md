@@ -27,18 +27,14 @@ Projet de Programmation Orientée Objet réalisé en 2023 dans le cadre du modul
 
 ## Lancer l'application
 
-Il faut Java 8 ou plus récent.
+Il faut un JDK (Java 8 ou plus récent).
 
-1. Télécharger le zip de la [dernière version](https://github.com/nourelislm93700/Projet-POO-gestion-BU/releases/latest) et l'extraire.
-2. Double-cliquer sur `Bibliotheque.jar`, en laissant le dossier `lib` à côté. Ou, dans le dossier extrait :
+1. Télécharger [le projet](https://github.com/nourelislm93700/Projet-POO-gestion-BU/archive/refs/heads/main.zip) et l'extraire.
+2. Sous Windows, double-cliquer sur `lancer.bat`. Sous Linux ou macOS, taper `sh lancer.sh`.
 
-```bash
-java -jar Bibliotheque.jar
-```
+Le lanceur compile les fichiers de `src/`, puis ouvre l'application. Au premier lancement, « Charger des exemples » remplit la bibliothèque pour la découvrir.
 
-Au premier lancement, « Charger des exemples » remplit la bibliothèque pour découvrir l'application.
-
-**Depuis la version 2.0** : copier son fichier `bibliotheque.db` à côté du nouveau `Bibliotheque.jar`. Il est mis à jour au lancement, et l'ancien est gardé sous le nom `bibliotheque.db.v2`.
+**Depuis la version 2.0** : copier son fichier `bibliotheque.db` à côté de `lancer.bat`. Il est mis à jour au lancement, et l'ancien est gardé sous le nom `bibliotheque.db.v2`.
 
 ### Raccourcis
 
@@ -50,29 +46,33 @@ Au premier lancement, « Charger des exemples » remplit la bibliothèque pour d
 | `Ctrl+1` à `Ctrl+6` | Changer de page |
 | `Entrée`, `Suppr` | Ouvrir ou supprimer la fiche choisie |
 
-## Compiler
+## Compiler à la main
 
 Depuis la racine du projet :
 
 ```bash
-# Windows
+mkdir build
 javac -encoding UTF-8 -cp "lib/*" -d build src/*.java
+
+# Windows
 java -cp "build;lib/*" FenetrePrincipale
 
 # Linux / macOS
-javac -encoding UTF-8 -cp "lib/*" -d build src/*.java
 java -cp "build:lib/*" FenetrePrincipale
 ```
 
-Avec Java 8, créer d'abord le dossier `build`. Le programme de test en console d'origine se lance avec `java -cp build TestBiblo`.
+Le programme de test en console se lance avec `java -cp build TestBiblo`.
 
 ## Architecture
+
+Les 15 classes du projet de 2023 sont toujours dans `src/`, sous le même nom : `Adherant`, `AdherantButton`, `BandeDessinee`, `Bibliotheque`, `Document`, `Empruntable`, `FenetrePrincipale`, `Livre`, `LivreButton`, `Materiel`, `OrdinateurButton`, `OrdinateurPortable`, `Os`, `Statut` et `TestBiblo`. Les autres ont été ajoutées pour la nouvelle interface et l'enregistrement des données.
 
 | Partie | Classes |
 | --- | --- |
 | Modèle | `Document` (`Livre`, `BandeDessinee`), `Materiel` (`OrdinateurPortable`), `Empruntable`, `Adherant`, `Emprunt`, `Bibliotheque`, `Os`, `Statut` |
 | Règles et données | `Gestion`, `BaseDeDonnees`, `Refus`, `Csv`, `Exemples` |
 | Pages | `FenetrePrincipale`, `Page`, `PageTableau`, `PageAccueil`, `PageDocuments`, `PageOrdinateurs`, `PageAdherents`, `PageEmprunts`, `PageReglages` |
+| Boutons « Ajouter » | `AdherantButton`, `LivreButton`, `OrdinateurButton` |
 | Fenêtres et affichage | `FenetreEmprunt`, `Fiche`, `Formulaire`, `RechercheRapide`, `Toast`, `Theme`, `Ui`, `Icone`, `Pastille`, `Couverture` |
 
 - `Livre` et `BandeDessinee` héritent de `Document` ; `Livre` et `OrdinateurPortable` implémentent `Empruntable`.
