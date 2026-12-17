@@ -32,7 +32,9 @@ Il faut un JDK (Java 8 ou plus récent).
 1. Télécharger [le projet](https://github.com/nourelislm93700/Projet-POO-gestion-BU/archive/refs/heads/main.zip) et l'extraire.
 2. Sous Windows, double-cliquer sur `lancer.bat`. Sous Linux ou macOS, taper `sh lancer.sh`.
 
-Le lanceur compile les fichiers de `src/`, puis ouvre l'application. Au premier lancement, « Charger des exemples » remplit la bibliothèque pour la découvrir.
+Le lanceur compile les fichiers de `src/`, puis ouvre l'application. Au premier lancement, une **bibliothèque de démonstration** est créée automatiquement : 200 étudiants, 30 enseignants, un catalogue de livres et de BD, 40 ordinateurs et six mois d'emprunts. Tous les adhérents sont inventés.
+
+Pour commencer sa propre bibliothèque : **Réglages > Vider la bibliothèque**. Le bouton « Charger la démonstration » de l'accueil permet ensuite de la retrouver.
 
 **Depuis la version 2.0** : copier son fichier `bibliotheque.db` à côté de `lancer.bat`. Il est mis à jour au lancement, et l'ancien est gardé sous le nom `bibliotheque.db.v2`.
 

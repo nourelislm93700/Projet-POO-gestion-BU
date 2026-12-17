@@ -16,7 +16,12 @@ public class PageAdherents extends PageTableau<Adherant>
     }
 
     @Override
-    protected List<Adherant> tout () { return gestion.adherants(); }
+    protected List<Adherant> tout ()
+    {
+        java.util.ArrayList<Adherant> liste = new java.util.ArrayList<>(gestion.adherants());
+        liste.sort(java.util.Comparator.comparing(a -> Ui.simplifier(a.getnom() + " " + a.getprenom())));
+        return liste;
+    }
 
     @Override
     protected Object valeur (Adherant a, int colonne)

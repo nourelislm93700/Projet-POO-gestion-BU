@@ -14,6 +14,11 @@ public class PageEmprunts extends PageTableau<Emprunt>
         action("Prolonger", Icone.Forme.CALENDRIER, Emprunt::estEnCours, e -> app.prolonger(e));
         construire();
         table.getColumnModel().getColumn(0).setPreferredWidth(Theme.px(230));
+        table.getColumnModel().getColumn(1).setPreferredWidth(Theme.px(130));
+        for (int date = 2; date <= 4; date++)
+        {
+            table.getColumnModel().getColumn(date).setMinWidth(Theme.px(116));
+        }
         table.getColumnModel().getColumn(5).setPreferredWidth(Theme.px(130));
         choisirFiltre(1);
     }

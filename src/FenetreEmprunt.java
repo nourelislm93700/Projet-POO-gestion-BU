@@ -102,6 +102,9 @@ public class FenetreEmprunt
             return;
         }
 
+        List<Adherant> adherants = new java.util.ArrayList<>(gestion.adherants());
+        adherants.sort(java.util.Comparator.comparing(a -> Ui.simplifier(a.toString())));
+
         JSpinner jours = new JSpinner(new SpinnerNumberModel(gestion.duree(true), 1, 365, 1));
         JLabel retour = Ui.texte(" ", Font.BOLD, 0, Theme.texte);
         JLabel situation = Ui.texte(" ", Font.PLAIN, 0, Theme.discret);
@@ -109,7 +112,7 @@ public class FenetreEmprunt
         Object[] choix = new Object[2];
         Runnable[] maj = { () -> { } };
 
-        Choix<Adherant> qui = new Choix<>("Adhérent", gestion.adherants(), Adherant::toString, () -> maj[0].run());
+        Choix<Adherant> qui = new Choix<>("Adhérent", adherants, Adherant::toString, () -> maj[0].run());
         Choix<Empruntable> quoi = new Choix<>("Livre ou ordinateur", disponibles,
             o -> (o instanceof Livre ? "" : "Ordinateur : ") + o, () -> maj[0].run());
 

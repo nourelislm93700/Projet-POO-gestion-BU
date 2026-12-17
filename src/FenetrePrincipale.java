@@ -41,6 +41,7 @@ public class FenetrePrincipale extends JFrame
     public static final int EMPRUNTS = 4;
     public static final int REGLAGES = 5;
 
+    private static final String FICHIER = "bibliotheque.db";
     private static final String[] NOMS = { "Accueil", "Livres et BD", "Ordinateurs", "Adhérents", "Emprunts", "Réglages" };
     private static final Icone.Forme[] ICONES = { Icone.Forme.ACCUEIL, Icone.Forme.LIVRE, Icone.Forme.ORDINATEUR,
         Icone.Forme.PERSONNES, Icone.Forme.EMPRUNT, Icone.Forme.REGLAGES };
@@ -256,7 +257,7 @@ public class FenetrePrincipale extends JFrame
     {
         executer(() -> {
             Exemples.charger(gestion);
-            change("Les exemples sont chargés. Vous pourrez les effacer dans les réglages.");
+            change("Démonstration chargée. Pour la vider : Réglages.");
         });
     }
 
@@ -440,9 +441,10 @@ public class FenetrePrincipale extends JFrame
         SwingUtilities.invokeLater(() -> {
             Gestion gestion = new Gestion();
             String probleme = null;
+            boolean premiereFois = !new File(FICHIER).exists();
             try
             {
-                gestion.ouvrir("bibliotheque.db");
+                gestion.ouvrir(FICHIER);
             }
             catch (SQLException | IllegalArgumentException | java.time.DateTimeException ex)
             {
@@ -452,6 +454,10 @@ public class FenetrePrincipale extends JFrame
             FenetrePrincipale fenetre = new FenetrePrincipale(gestion);
             fenetre.setVisible(true);
             fenetre.zone.requestFocusInWindow();
+            if (probleme == null && premiereFois)
+            {
+                fenetre.chargerExemples();
+            }
             if (probleme != null)
             {
                 // L'application reste utilisable, mais rien ne sera gardé après la fermeture

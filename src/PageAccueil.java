@@ -64,11 +64,11 @@ public class PageAccueil extends Page
         place.gridx = 0;
         place.insets = new Insets(Theme.px(6), 0, Theme.px(6), 0);
         carte.add(Ui.texte("Votre bibliothèque est vide", Font.BOLD, 8, Theme.texte), place);
-        carte.add(Ui.texte("Commencez par un livre, ou chargez des exemples pour découvrir l'application.",
+        carte.add(Ui.texte("Commencez par un livre, ou chargez la démonstration pour découvrir l'application.",
             Font.PLAIN, 1, Theme.discret), place);
         place.insets = new Insets(Theme.px(16), 0, 0, 0);
         carte.add(Ui.rangee(FlowLayout.CENTER, 8,
-            Ui.boutonPrincipal("Charger des exemples", null, app::chargerExemples),
+            Ui.boutonPrincipal("Charger la démonstration", null, app::chargerExemples),
             Ui.bouton("Ajouter un livre", Icone.Forme.PLUS, app::ajouterDocument),
             Ui.bouton("Importer une liste", Icone.Forme.IMPORT, app::importer)), place);
         return carte;
@@ -114,7 +114,7 @@ public class PageAccueil extends Page
 
         JPanel droite = Ui.transparent(new GridLayout(2, 1, 0, Theme.px(14)));
         droite.add(Ui.carteTitre("Emprunts par mois", new Graphique(empruntsParMois(), !dejaAnime)));
-        droite.add(Ui.carteTitre("Les plus empruntés", new Classement(plusEmpruntes())));
+        droite.add(Ui.carteTitre("Livres les plus empruntés", new Classement(plusEmpruntes())));
         dejaAnime = true;
 
         JPanel bas = Ui.transparent(new GridLayout(1, 2, Theme.px(14), 0));
@@ -182,7 +182,10 @@ public class PageAccueil extends Page
         LinkedHashMap<String, Integer> nombres = new LinkedHashMap<>();
         for (Emprunt e : gestion.emprunts())
         {
-            nombres.merge(e.getNomObjet(), 1, Integer::sum);
+            if (e.estUnLivre())
+            {
+                nombres.merge(e.getNomObjet(), 1, Integer::sum);
+            }
         }
         List<Map.Entry<String, Integer>> liste = new ArrayList<>(nombres.entrySet());
         liste.sort((a, b) -> b.getValue() - a.getValue());
