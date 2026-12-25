@@ -1,0 +1,42 @@
+name: Sonar & Coverage
+
+# Demande le secret SONAR_TOKEN (Settings > Secrets and variables > Actions)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  JACOCO: 0.8.16
+
+jobs:
+  sonar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # Sonar a besoin de tout l'historique
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Compiler
+        run: |
+          javac -g -encoding UTF-8 -cp "lib/*" -d build/classes src/*.java
+          javac -g -encoding UTF-8 -cp "build/classes:lib/*" -d build/tests test/*.java
+      - name: Mesurer la couverture
+        run: |
+          depot=https://repo1.maven.org/maven2/org/jacoco
+          curl -fsSL -o build/agent.jar "$depot/org.jacoco.agent/$JACOCO/org.jacoco.agent-$JACOCO-runtime.jar"
+          curl -fsSL -o build/cli.jar "$depot/org.jacoco.cli/$JACOCO/org.jacoco.cli-$JACOCO-nodeps.jar"
+          java -javaagent:build/agent.jar=destfile=build/jacoco.exec -Djava.awt.headless=true \
+            -cp "build/classes:build/tests:lib/*" TestsAutomatiques
+          java -jar build/cli.jar report build/jacoco.exec \
+            --classfiles build/classes --sourcefiles src --xml build/jacoco.xml
+      - name: Analyser avec SonarQube Cloud
+        uses: SonarSource/sonarqube-scan-action@v9
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

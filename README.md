@@ -1,5 +1,20 @@
 # Gestion de Bibliothèque - Paris Nanterre
 
+[![Tests OK](https://github.com/nourelislm93700/Projet-POO-gestion-BU/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/nourelislm93700/Projet-POO-gestion-BU/actions/workflows/tests.yml)
+
+[![Sonar & Coverage](https://github.com/nourelislm93700/Projet-POO-gestion-BU/actions/workflows/sonar.yml/badge.svg?branch=main)](https://github.com/nourelislm93700/Projet-POO-gestion-BU/actions/workflows/sonar.yml)
+
+[![Maintenabilité](https://sonarcloud.io/api/project_badges/measure?project=nourelislm93700_Projet-POO-gestion-BU&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=nourelislm93700_Projet-POO-gestion-BU)
+[![Lignes dupliquées](https://sonarcloud.io/api/project_badges/measure?project=nourelislm93700_Projet-POO-gestion-BU&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=nourelislm93700_Projet-POO-gestion-BU)
+[![Fiabilité](https://sonarcloud.io/api/project_badges/measure?project=nourelislm93700_Projet-POO-gestion-BU&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=nourelislm93700_Projet-POO-gestion-BU)
+[![Couverture](https://sonarcloud.io/api/project_badges/measure?project=nourelislm93700_Projet-POO-gestion-BU&metric=coverage)](https://sonarcloud.io/summary/new_code?id=nourelislm93700_Projet-POO-gestion-BU)
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=nourelislm93700_Projet-POO-gestion-BU&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=nourelislm93700_Projet-POO-gestion-BU)
+[![Lignes de code](https://sonarcloud.io/api/project_badges/measure?project=nourelislm93700_Projet-POO-gestion-BU&metric=ncloc)](https://sonarcloud.io/summary/new_code?id=nourelislm93700_Projet-POO-gestion-BU)
+[![Version](https://img.shields.io/github/v/tag/nourelislm93700/Projet-POO-gestion-BU?label=Version&sort=semver)](https://github.com/nourelislm93700/Projet-POO-gestion-BU/tags)
+
+[![Quality Gate](https://sonarcloud.io/api/project_badges/quality_gate?project=nourelislm93700_Projet-POO-gestion-BU)](https://sonarcloud.io/summary/new_code?id=nourelislm93700_Projet-POO-gestion-BU)
+[![Analysé par SonarQube Cloud](https://sonarcloud.io/images/project_badges/sonarcloud-light.svg)](https://sonarcloud.io/summary/new_code?id=nourelislm93700_Projet-POO-gestion-BU)
+
 Application de bureau en Java pour gérer une bibliothèque universitaire : livres, bandes dessinées, ordinateurs portables, adhérents et emprunts.
 
 Projet de Programmation Orientée Objet réalisé en 2023 dans le cadre du module **L02 MIASHS (MIAGE) - TD08** par **Nour El Islam EL-HADJ MIMOUNE**, puis repris et modernisé en 2026.
@@ -64,6 +79,15 @@ java -cp "build:lib/*" FenetrePrincipale
 ```
 
 Le programme de test en console se lance avec `java -cp build TestBiblo`.
+
+### Tests
+
+Les tests de `test/` vérifient les règles d'emprunt, la base de données et l'import CSV. GitHub Actions les relance à chaque modification.
+
+```bash
+javac -encoding UTF-8 -cp "lib/*" -d build src/*.java test/*.java
+java -cp "build:lib/*" TestsAutomatiques   # Windows : "build;lib/*"
+```
 
 ## Architecture
 
