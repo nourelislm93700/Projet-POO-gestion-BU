@@ -1,6 +1,6 @@
 name: Sonar & Coverage
 
-# Demande le secret SONAR_TOKEN (Settings > Secrets and variables > Actions)
+# Aucun token à enregistrer : GitHub s'identifie auprès de Sonar (« secretless analysis », activée dans l'organisation Sonar)
 on:
   push:
     branches: [main]
@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write # pour s'identifier auprès de Sonar
 
 env:
   JACOCO: 0.8.16
@@ -36,7 +37,7 @@ jobs:
             -cp "build/classes:build/tests:lib/*" TestsAutomatiques
           java -jar build/cli.jar report build/jacoco.exec \
             --classfiles build/classes --sourcefiles src --xml build/jacoco.xml
+      - name: S'identifier auprès de SonarQube Cloud
+        uses: SonarSource/sonarqube-auth-action@v1
       - name: Analyser avec SonarQube Cloud
         uses: SonarSource/sonarqube-scan-action@v9
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
